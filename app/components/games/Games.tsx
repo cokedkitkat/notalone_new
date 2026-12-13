@@ -1,60 +1,61 @@
 "use client";
 
-import SectionWrapper from "../ui/SectionWrapper";
-import FadeIn from "../ui/FadeIn";
-import TicTacToeBoard from "./TicTacToeBoard";
-import ChessBoard from "./ChessBoard";
+import dynamic from "next/dynamic";
+import TicTacToe from "./TicTacToe";
+import Glyph from "../companion/Glyph";
+import { useCompanion } from "../companion/CompanionProvider";
 
-const cardClassName =
-  "flex min-h-[34rem] w-full max-w-[30rem] flex-col items-center rounded-2xl border border-[#dadce0] bg-white p-7 shadow-[0_12px_36px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg";
+// The chess rules library is only downloaded when this section is on its way into view.
+const ChessGame = dynamic(() => import("./ChessGame"), {
+  ssr: false,
+  loading: () => (
+    <div className="aspect-square w-full max-w-[36rem] rounded-2xl border-[3px] border-ink bg-white/60" aria-hidden="true" />
+  ),
+});
 
 export default function Games() {
+  const { active } = useCompanion();
+
   return (
-    <SectionWrapper id="games" className="bg-[#fafafa]">
-      <FadeIn>
-        <div className="mb-16 text-center">
-          <span className="rounded-full bg-[#f1f3f4] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#5f6368]">
-            Built-In Mini Games
-          </span>
-          <h2 className="antigravity-headline mt-4 text-3xl font-medium tracking-tight text-[#111827] sm:text-4xl md:text-5xl">
-            A little fun goes a long way
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base text-[#5f6368] sm:text-lg">
-            Bond with your companion over timeless games. Challenge them to quick
-            Tic Tac Toe duels or deep strategic chess matches.
-          </p>
+    <section id="games" className="scroll-mt-16 py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+        <h2 className="max-w-[16ch] text-[clamp(2.2rem,5vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink">
+          Play something together.
+        </h2>
+        <p className="mt-5 max-w-[34rem] text-lg text-ink-soft">
+          Take on {active.name} at chess or Tic Tac Toe. Both games run right here on this page, so go ahead and try.
+        </p>
+
+        <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
+          <div className="rounded-[2rem] bg-white p-5 sm:p-8">
+            <h3 className="mb-5 text-2xl font-extrabold tracking-tight text-ink">Chess</h3>
+            <ChessGame />
+          </div>
+
+          <div className="flex flex-col gap-6">
+            <div
+              className="flex items-start gap-4 rounded-[2rem] p-5 transition-colors duration-500 sm:p-7"
+              style={{ backgroundColor: active.soft }}
+            >
+              <span
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/70"
+                style={{ color: active.strong }}
+              >
+                <Glyph id={active.id} size={28} />
+              </span>
+              <div>
+                <p className="text-lg font-extrabold leading-tight text-ink">You&apos;re playing {active.name}</p>
+                <p className="voice mt-2 text-[21px] leading-snug text-ink">&ldquo;{active.gameLine}&rdquo;</p>
+              </div>
+            </div>
+
+            <div className="rounded-[2rem] bg-white p-5 sm:p-8">
+              <h3 className="mb-5 text-2xl font-extrabold tracking-tight text-ink">Tic Tac Toe</h3>
+              <TicTacToe />
+            </div>
+          </div>
         </div>
-      </FadeIn>
-
-      <div className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:items-stretch sm:gap-12 lg:gap-16">
-        <FadeIn delay={0.1} className="flex w-full justify-center sm:w-auto">
-          <div className={cardClassName}>
-            <span className="mb-1 text-xs font-semibold uppercase tracking-wider text-blue-600">
-              Casual & Quick
-            </span>
-            <h3 className="mb-6 text-base font-semibold text-[#111827]">
-              Tic Tac Toe
-            </h3>
-            <div className="flex flex-1 items-center justify-center">
-              <TicTacToeBoard />
-            </div>
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.25} className="flex w-full justify-center sm:w-auto">
-          <div className={cardClassName}>
-            <span className="mb-1 text-xs font-semibold uppercase tracking-wider text-purple-600">
-              Strategy & Focus
-            </span>
-            <h3 className="mb-6 text-base font-semibold text-[#111827]">
-              Classic Chess
-            </h3>
-            <div className="flex flex-1 items-center justify-center">
-              <ChessBoard />
-            </div>
-          </div>
-        </FadeIn>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }

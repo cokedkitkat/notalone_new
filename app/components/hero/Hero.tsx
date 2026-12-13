@@ -1,30 +1,32 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Link from "next/link";
 import Button from "../ui/Button";
-import ParticleVortex from "./ParticleVortex";
-import ChatMockup from "./ChatMockup";
+import HeroChat from "./HeroChat";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[90vh] flex-col items-center overflow-hidden bg-white px-6 pt-12 pb-24 sm:px-8 sm:pt-16 md:pt-20 lg:px-12">
-      <ParticleVortex />
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-        {/* Empty gap that keeps the headline where it was (this used to hold the logo pill: 40px + 32px margin) */}
-        <div aria-hidden="true" className="h-[4.5rem]" />
-        <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.08 }} className="antigravity-headline mx-auto max-w-5xl text-center text-4xl font-normal tracking-[-0.04em] text-[#111827] sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[74px] lg:leading-[1.08]">
-          <span className="block sm:whitespace-nowrap">Explore a vision for more</span>
-          <span className="block font-medium text-black sm:whitespace-nowrap">connected digital moments</span>
-        </motion.h1>
-        <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.16 }} className="mx-auto mt-6 max-w-2xl text-lg text-[#5f6368] sm:text-xl">
-          A product preview for ideas around AI companionship, shared games, and community. The screens below are illustrative concepts, not a live chat service.
-        </motion.p>
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.24 }} className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-          <Button href="#features" className="px-8 py-3.5 text-sm font-medium tracking-tight shadow-md">Explore the preview</Button>
-          <Button href="/safety" variant="secondary" className="px-7 py-3.5 text-sm font-medium">Product status</Button>
-        </motion.div>
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.32 }} className="mt-14 w-full max-w-2xl"><ChatMockup /></motion.div>
+    <section className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:px-12 lg:pb-28 lg:pt-20">
+      <div>
+        <h1 className="text-[clamp(2.9rem,7.4vw,6.4rem)] font-extrabold leading-[0.96] tracking-[-0.03em] text-ink">
+          Someone to talk to at 2&nbsp;a.m.
+        </h1>
+        <p className="mt-7 max-w-[30rem] text-xl leading-relaxed text-ink-soft">
+          Six AI companions to talk to, play chess with, and unwind with. Pick the one that fits tonight.
+        </p>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Button href="/#companions">Choose who to talk to</Button>
+          <Button href="/#games" variant="outline">
+            Play a game
+          </Button>
+        </div>
+        <p className="mt-8 max-w-[30rem] text-[15px] text-ink-soft">
+          This is an early preview. Chat and sign-in are still being built.
+          <Link href="/safety" className="mt-1 block w-fit font-semibold text-ink underline decoration-2 underline-offset-4">
+            Read the product status
+          </Link>
+        </p>
       </div>
+
+      <HeroChat />
     </section>
   );
 }

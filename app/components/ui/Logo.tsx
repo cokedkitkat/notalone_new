@@ -9,13 +9,9 @@ type LogoProps = {
 // The mark image is 468 x 416 pixels (cropped tight, black, transparent background).
 const MARK_RATIO = 468 / 416;
 
-export default function Logo({
-  size = 36,
-  className = "",
-  showText = true,
-}: LogoProps) {
+export default function Logo({ size = 28, className = "", showText = true }: LogoProps) {
   return (
-    <div className={`flex items-center gap-2.5 ${className}`}>
+    <span className={`flex items-center gap-2.5 ${className}`}>
       <Image
         src="/logo-mark.png"
         alt={showText ? "" : "NOT ALONE"}
@@ -25,12 +21,9 @@ export default function Logo({
         unoptimized
         className="block shrink-0"
       />
-
       {showText && (
-        <span className="font-heading text-[17px] font-semibold tracking-tight text-[#111827]">
-          NOT ALONE
-        </span>
+        <span className="text-[17px] font-bold tracking-tight text-ink">NOT ALONE</span>
       )}
-    </div>
+    </span>
   );
 }
