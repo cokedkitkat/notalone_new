@@ -226,7 +226,7 @@ export default function ChessGame() {
           <button
             type="button"
             onClick={newGame}
-            className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2d3085]"
+            className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
           >
             New game
           </button>

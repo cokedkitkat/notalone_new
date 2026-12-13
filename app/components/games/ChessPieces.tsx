@@ -53,11 +53,11 @@ export default function ChessPiece({ type, white }: { type: PieceType; white: bo
   return (
     <svg
       viewBox="0 0 40 40"
-      className="h-[84%] w-[84%] drop-shadow-[0_1.5px_0_rgba(31,33,96,0.25)]"
+      className="h-[84%] w-[84%] drop-shadow-[0_1.5px_0_rgba(0,0,0,0.25)]"
       aria-hidden="true"
       focusable="false"
-      fill={white ? "#ffffff" : "#1f2160"}
-      stroke="#1f2160"
+      fill={white ? "#ffffff" : "#000000"}
+      stroke="#000000"
       strokeWidth="1.8"
       strokeLinejoin="round"
       strokeLinecap="round"

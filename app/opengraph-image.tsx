@@ -16,14 +16,14 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#1F2160",
+          background: "#000000",
           color: "#FFFFFF",
           padding: 80,
         }}
       >
         <div style={{ display: "flex" }}>
           {dots.map((c, i) => (
-            <div key={c} style={{ width: 64, height: 64, borderRadius: 32, background: c, marginLeft: i === 0 ? 0 : -14, border: "5px solid #1F2160" }} />
+            <div key={c} style={{ width: 64, height: 64, borderRadius: 32, background: c, marginLeft: i === 0 ? 0 : -14, border: "5px solid #000000" }} />
           ))}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
