@@ -23,7 +23,7 @@ export default function Games() {
           Play something together.
         </h2>
         <p className="mt-5 max-w-[34rem] text-lg text-ink-soft">
-          Take on {active.name} at chess or Tic Tac Toe. Both games run right here on this page, so go ahead and try.
+          Take on {active.name} at chess or Tic Tac Toe. Try a quick round right here.
         </p>
 
         <div className="mt-12 grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">

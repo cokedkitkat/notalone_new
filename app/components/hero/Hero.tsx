@@ -1,6 +1,6 @@
-import Link from "next/link";
 import Button from "../ui/Button";
 import HeroChat from "./HeroChat";
+import { APP_URL } from "../../lib/site";
 
 export default function Hero() {
   return (
@@ -13,17 +13,13 @@ export default function Hero() {
           Six AI companions to talk to, play chess with, and unwind with. Pick the one that fits tonight.
         </p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Button href="/#companions">Choose who to talk to</Button>
-          <Button href="/#games" variant="outline">
-            Play a game
+          <Button href={APP_URL} external>
+            Start chatting
+          </Button>
+          <Button href="/#companions" variant="outline">
+            Meet the companions
           </Button>
         </div>
-        <p className="mt-8 max-w-[30rem] text-[15px] text-ink-soft">
-          This is an early preview. Chat and sign-in are still being built.
-          <Link href="/safety" className="mt-1 block w-fit font-semibold text-ink underline decoration-2 underline-offset-4">
-            Read the product status
-          </Link>
-        </p>
       </div>
 
       <HeroChat />

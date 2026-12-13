@@ -6,23 +6,21 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy notice"
-      intro="NOT ALONE is currently a product-preview site. This preview does not provide accounts, chat, voice, or community posting features."
+      intro="This website introduces NOT ALONE. It has no accounts, chat or posting of its own."
     >
-      <h2>What this preview collects</h2>
+      <h2>What this website collects</h2>
       <p>
-        The site itself is designed as a static preview. Hosting providers may process standard technical data such as IP address,
-        browser information, and request logs to operate and secure the service.
+        This site is a static page. Hosting providers may process standard technical data such as IP address, browser
+        information, and request logs to operate and secure it. The games on the home page run in your browser and nothing you
+        play is sent anywhere.
       </p>
-      <h2>Before a product launch</h2>
+      <h2>The NOT ALONE app</h2>
       <p>
-        We will publish a complete, product-specific privacy notice before collecting account, conversation, or profile data. That
-        notice will explain data categories, purposes, retention, sharing, security measures, and available choices.
+        Accounts, chats and community posts happen in the NOT ALONE app, a separate site. What the app collects and how it is used
+        is explained there.
       </p>
       <h2>Do not share sensitive information</h2>
-      <p>
-        Please do not submit sensitive personal information through any preview or external links until a production privacy notice
-        and support channel are available.
-      </p>
+      <p>Please don&apos;t share passwords, ID numbers or other sensitive personal information in any chat.</p>
     </LegalPage>
   );
 }

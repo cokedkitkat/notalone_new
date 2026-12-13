@@ -9,7 +9,7 @@ import { SITE_URL } from "./lib/site";
 
 const title = "NOT ALONE: someone to talk to at 2 a.m.";
 const description =
-  "Six AI companions to talk to, play chess with, and unwind with. An early preview of NOT ALONE.";
+  "Six AI companions to talk to, play chess with, and unwind with. Meet them at NOT ALONE.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

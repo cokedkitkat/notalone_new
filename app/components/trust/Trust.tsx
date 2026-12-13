@@ -10,12 +10,12 @@ const points = [
     body: "If you're in danger or thinking about hurting yourself, contact local emergency services or a crisis line right away.",
   },
   {
-    title: "Keep it light for now.",
-    body: "This is an early preview. Please don't share passwords, ID numbers or other sensitive details.",
+    title: "Keep private things private.",
+    body: "Please don't share passwords, ID numbers or other sensitive details in any chat.",
   },
   {
-    title: "Before anything goes live.",
-    body: "We'll publish the privacy notice, the moderation rules and a way to delete your data before any account or chat opens.",
+    title: "Know what's on this site.",
+    body: "This website only introduces NOT ALONE. The privacy notice and terms below explain what it does and doesn't collect.",
   },
 ];
 
@@ -38,7 +38,7 @@ export default function Trust() {
 
         <p className="mt-8">
           <Link href="/safety" className="text-[17px] font-semibold text-ink underline decoration-2 underline-offset-4">
-            Read the full safety and product status
+            Read the safety notes
           </Link>
         </p>
       </div>

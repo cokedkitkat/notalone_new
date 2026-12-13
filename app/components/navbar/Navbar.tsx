@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
+import { APP_URL } from "../../lib/site";
 
 const navLinks = [
   { label: "Companions", href: "/#companions" },
@@ -40,7 +41,7 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:block">
-          <Button href="/#companions" className="px-5 py-2 text-sm">
+          <Button href={APP_URL} external className="px-5 py-2 text-sm">
             Start chatting
           </Button>
         </div>
@@ -70,7 +71,7 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <Button href="/#companions" className="mt-5 w-full">
+          <Button href={APP_URL} external className="mt-5 w-full">
             Start chatting
           </Button>
         </div>

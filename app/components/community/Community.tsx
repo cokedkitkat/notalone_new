@@ -1,4 +1,6 @@
 import { companions } from "../companion/data";
+import Button from "../ui/Button";
+import { APP_URL } from "../../lib/site";
 
 // Written by us to show the idea. These are not real people or real posts.
 const posts = [
@@ -16,9 +18,11 @@ export default function Community() {
             Then, a room full of people like you.
           </h2>
           <p className="mt-5 max-w-[30rem] text-lg text-ink-soft">
-            The community lounge is a planned space for sharing good days, game streaks and stories. It opens only after the
-            moderation rules are written and published.
+            The community lounge is where people share good days, game streaks and stories.
           </p>
+          <Button href={APP_URL} external className="mt-7">
+            Visit the lounge
+          </Button>
         </div>
 
         <div>

@@ -1,6 +1,7 @@
 import Glyph from "../companion/Glyph";
 import { companions } from "../companion/data";
 import Button from "../ui/Button";
+import { APP_URL } from "../../lib/site";
 
 export default function FinalCTA() {
   return (
@@ -21,10 +22,10 @@ export default function FinalCTA() {
           Say hi tonight.
         </h2>
         <p className="max-w-[30rem] text-xl leading-relaxed text-white/80">
-          Pick a companion and start with whatever is on your mind. Or just start with a game.
+          Pick a companion and start with whatever is on your mind. Or start with a game.
         </p>
-        <Button href="/#companions" variant="light" className="px-8 py-4 text-base">
-          Choose who to talk to
+        <Button href={APP_URL} external variant="light" className="px-8 py-4 text-base">
+          Start chatting
         </Button>
       </div>
     </section>

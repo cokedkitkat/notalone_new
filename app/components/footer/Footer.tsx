@@ -28,7 +28,7 @@ export default function Footer() {
           <Link href="/" aria-label="NOT ALONE home">
             <Logo size={30} />
           </Link>
-          <p className="mt-4 max-w-[18rem] text-[15px] text-ink-soft">An early preview of a place to talk, play and unwind.</p>
+          <p className="mt-4 max-w-[18rem] text-[15px] text-ink-soft">A place to talk, play and unwind.</p>
         </div>
         {groups.map((g) => (
           <nav key={g.heading} aria-label={g.heading}>
