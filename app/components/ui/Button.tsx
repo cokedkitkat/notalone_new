@@ -9,8 +9,8 @@ type ButtonProps = {
 };
 
 const variants = {
-  primary: "bg-ink text-white hover:bg-[#2d3085]",
-  light: "bg-white text-ink hover:bg-[#eceefb]",
+  primary: "bg-ink text-white hover:bg-[#2b2b2b]",
+  light: "bg-white text-ink hover:bg-[#eeeeee]",
   outline: "border-2 border-ink/25 text-ink hover:border-ink hover:bg-white/60",
 };
 

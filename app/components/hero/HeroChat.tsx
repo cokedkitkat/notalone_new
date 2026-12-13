@@ -36,7 +36,7 @@ export default function HeroChat() {
         style={{ backgroundColor: active.soft }}
       />
 
-      <div className="relative rounded-[2rem] bg-white p-1.5 shadow-[0_30px_60px_-30px_rgba(31,33,96,0.35)]">
+      <div className="relative rounded-[2rem] bg-white p-1.5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.3)]">
         <div className="flex items-center gap-3 px-4 pb-3 pt-4">
           <span
             className="flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-500"
