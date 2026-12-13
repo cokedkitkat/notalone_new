@@ -1,36 +1,72 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-voice: "Newsreader Variable", Georgia, "Times New Roman", serif;
+
+  --color-mist: #f4f5fa;
+  --color-ink: #1f2160;
+  --color-ink-soft: #55587f;
+  --color-line: #dadcec;
+}
+
 :root {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --text-primary: #111827;
-  --text-secondary: #5f6368;
-  --font-headline: var(--font-google-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: var(--font-google-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --c-strong: #5b66f0;
+  --c-soft: #e3e6ff;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; color-scheme: light; }
-body { margin: 0; font-family: var(--font-body); background: var(--bg-primary); color: var(--text-primary); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-.font-heading, .antigravity-headline, .antigravity-manifesto { font-family: var(--font-headline); }
-.footer-wordmark { margin: 0; font-family: var(--font-headline); font-weight: 500; font-size: 17.2vw; letter-spacing: -0.045em; line-height: 0.78; color: #111827; white-space: nowrap; text-align: center; padding-right: 1.25vw; }
-.antigravity-headline { letter-spacing: -0.04em; line-height: 1.08; font-weight: 500; }
-.antigravity-manifesto { letter-spacing: -0.035em; line-height: 1.18; font-weight: 500; }
 
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
-.animate-gradient-text { background: linear-gradient(90deg, #1a73e8, #8b5cf6, #ec4899, #ea4335, #fbbc04, #34a853, #1a73e8); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gradient-shift 8s ease infinite; }
+
+body {
+  margin: 0;
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* The companion's own voice is set in a serif, so you can always tell who is speaking. */
+.voice { font-family: var(--font-voice); }
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection { background: var(--c-soft); color: var(--color-ink); }
+
+/* A message arriving in the chat. */
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.message-in { animation: message-in 0.4s cubic-bezier(0.21, 0.47, 0.32, 0.98) both; }
+
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+.typing-dot { animation: typing-dot 1s infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-gradient-text { animation: none; background-size: 100% 100%; }
   html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
-:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; border-radius: 9999px; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #ffffff; }
-::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #bdc1c6; }

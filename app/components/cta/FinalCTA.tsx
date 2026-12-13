@@ -1,16 +1,32 @@
-"use client";
-
-import FadeIn from "../ui/FadeIn";
+import Glyph from "../companion/Glyph";
+import { companions } from "../companion/data";
 import Button from "../ui/Button";
+import { APP_URL } from "../../lib/site";
 
 export default function FinalCTA() {
   return (
-    <section className="relative overflow-hidden border-t border-[#f1f3f4] bg-[#fafafa] py-28 md:py-36">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-3xl" style={{ background: "radial-gradient(circle, rgba(66, 133, 244, 0.08) 0%, rgba(234, 67, 53, 0.05) 40%, rgba(251, 188, 5, 0.05) 70%, transparent 100%)" }} aria-hidden="true" />
-      <div className="relative mx-auto max-w-4xl px-6 text-center sm:px-8">
-        <FadeIn><span className="rounded-full border border-[#dadce0] bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#111827] shadow-xs">Product Preview</span><h2 className="antigravity-headline mt-6 text-4xl font-normal tracking-[-0.04em] text-[#111827] sm:text-5xl md:text-6xl lg:text-[68px]">See what is being explored</h2></FadeIn>
-        <FadeIn delay={0.15}><p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[#5f6368]">Review the concepts, product status, and safety commitments behind NOT ALONE before any live service launches.</p></FadeIn>
-        <FadeIn delay={0.3}><div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"><Button href="/safety" className="px-9 py-4 text-sm font-medium shadow-md">Read product status</Button></div></FadeIn>
+    <section className="bg-ink text-white">
+      <div className="mx-auto flex max-w-7xl flex-col items-start gap-8 px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+        <div className="flex -space-x-3" aria-hidden="true">
+          {companions.map((c) => (
+            <span
+              key={c.id}
+              className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-ink"
+              style={{ backgroundColor: c.soft, color: c.strong }}
+            >
+              <Glyph id={c.id} size={24} />
+            </span>
+          ))}
+        </div>
+        <h2 className="max-w-[12ch] text-[clamp(2.8rem,8vw,6.5rem)] font-extrabold leading-[0.96] tracking-[-0.035em]">
+          Say hi tonight.
+        </h2>
+        <p className="max-w-[30rem] text-xl leading-relaxed text-white/80">
+          Pick a companion and start with whatever is on your mind. Or start with a game.
+        </p>
+        <Button href={APP_URL} external variant="light" className="px-8 py-4 text-base">
+          Start chatting
+        </Button>
       </div>
     </section>
   );

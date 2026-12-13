@@ -2,44 +2,31 @@ import Link from "next/link";
 
 type ButtonProps = {
   children: React.ReactNode;
-  href?: string;
-  variant?: "primary" | "secondary" | "ghost";
+  href: string;
+  variant?: "primary" | "light" | "outline";
   className?: string;
-  onClick?: () => void;
+  external?: boolean;
 };
 
-export default function Button({
-  children,
-  href,
-  variant = "primary",
-  className = "",
-  onClick,
-}: ButtonProps) {
-  const base =
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2";
+const variants = {
+  primary: "bg-ink text-white hover:bg-[#2d3085]",
+  light: "bg-white text-ink hover:bg-[#eceefb]",
+  outline: "border-2 border-ink/25 text-ink hover:border-ink hover:bg-white/60",
+};
 
-  const variants = {
-    primary:
-      "bg-black text-white hover:bg-neutral-800 active:scale-[0.98] shadow-sm",
-    secondary:
-      "bg-white border border-[#dadce0] text-[#1f1f1f] hover:bg-[#f8f9fa] hover:border-[#bdc1c6] active:scale-[0.98]",
-    ghost:
-      "text-[#5f6368] hover:text-[#111827] hover:bg-neutral-100",
-  };
+export default function Button({ children, href, variant = "primary", className = "", external = false }: ButtonProps) {
+  const classes = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-colors duration-150 active:scale-[0.98] ${variants[variant]} ${className}`;
 
-  const classes = `${base} ${variants[variant]} ${className}`;
-
-  if (href) {
+  if (external) {
     return (
-      <Link href={href} className={classes}>
+      <a href={href} className={classes}>
         {children}
-      </Link>
+      </a>
     );
   }
-
   return (
-    <button onClick={onClick} className={classes}>
+    <Link href={href} className={classes}>
       {children}
-    </button>
+    </Link>
   );
 }

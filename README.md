@@ -1,6 +1,6 @@
 # NOT ALONE
 
-A Next.js product-preview site exploring ideas for AI-powered companionship, games, and community connection.
+A Next.js landing page for NOT ALONE, a place for AI companions, games, and community.
 
 ## Local development
 
@@ -20,8 +20,13 @@ npm run build
 
 The GitHub Actions workflow runs both checks for pushes and pull requests.
 
-## Product status
+## What this is
 
-This repository currently contains a presentation site and illustrative UI demos. It does not implement authentication, live AI chat, voice features, community moderation, or end-to-end encryption. Do not use the preview for sensitive information.
+The marketing and landing page for NOT ALONE. The full app (accounts, chat, community) is a separate site: https://notalone-community.vercel.app/. The chess and Tic Tac Toe boards on the home page are playable here as a taster. The sample conversations and community posts are written examples.
+
+## Where to change things
+
+- `app/lib/site.ts`: the address the "Chat with ..." buttons open.
+- `app/components/companion/data.ts`: the six companions (names, colours, example lines).
 
 See the in-site Privacy Notice, Terms of Use, and Safety & Product Status pages before publishing a production service.

@@ -1,42 +1,63 @@
 import Link from "next/link";
 import Logo from "../ui/Logo";
 
-const footerLinks = [
-  { heading: "Product", links: [{ label: "Features", href: "#features" }, { label: "Game previews", href: "#games" }, { label: "Privacy approach", href: "#security" }] },
-  { heading: "Companions", links: [{ label: "Meet the companions", href: "#companions" }, { label: "Community preview", href: "#community" }] },
-  { heading: "Learn more", links: [{ label: "Community Lounge", href: "https://notalone-community.vercel.app" }, { label: "Safety & product status", href: "/safety" }] },
-  { heading: "Trust & Legal", links: [{ label: "Privacy notice", href: "/privacy" }, { label: "Terms of use", href: "/terms" }, { label: "Safety & product status", href: "/safety" }] },
+const groups = [
+  {
+    heading: "Explore",
+    links: [
+      { label: "Companions", href: "/#companions" },
+      { label: "Games", href: "/#games" },
+      { label: "Community", href: "/#community" },
+    ],
+  },
+  {
+    heading: "Trust",
+    links: [
+      { label: "Safety and product status", href: "/safety" },
+      { label: "Privacy notice", href: "/privacy" },
+      { label: "Terms of use", href: "/terms" },
+    ],
+  },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#e8eaed] bg-white text-[#5f6368]">
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:gap-12">
-          {footerLinks.map((group) => (
-            <div key={group.heading}>
-              <h4 className="font-heading mb-4 text-xs font-semibold uppercase tracking-wider text-[#111827]">{group.heading}</h4>
-              <ul className="space-y-3" role="list">
-                {group.links.map((link) => <li key={link.label}><a href={link.href} className="text-xs text-[#5f6368] transition-colors hover:text-[#111827]">{link.label}</a></li>)}
-              </ul>
-            </div>
-          ))}
+    <footer className="overflow-hidden bg-mist">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-6 pt-16 sm:grid-cols-[1.4fr_1fr_1fr] sm:px-8 lg:px-12">
+        <div>
+          <Link href="/" aria-label="NOT ALONE home">
+            <Logo size={30} />
+          </Link>
+          <p className="mt-4 max-w-[18rem] text-[15px] text-ink-soft">A place to talk, play and unwind.</p>
         </div>
+        {groups.map((g) => (
+          <nav key={g.heading} aria-label={g.heading}>
+            <p className="font-extrabold text-ink">{g.heading}</p>
+            <ul className="mt-3 space-y-2">
+              {g.links.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="text-[15px] text-ink-soft transition-colors hover:text-ink">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
 
-      {/* Giant brand wordmark. Decorative only (the logo link below is labelled
-          "NOT ALONE" for screen readers), so they skip this. Sized in vw so it always spans
-          the full width of the page. */}
-      <div aria-hidden="true" className="select-none overflow-hidden px-[4.5vw] pt-4 pb-10 sm:pb-14">
-        <p className="footer-wordmark">NOT ALONE</p>
-      </div>
+      {/* Big tinted wordmark. Decorative only, so screen readers skip it. */}
+      <p
+        aria-hidden="true"
+        className="m-0 select-none whitespace-nowrap pb-2 pt-6 text-center text-[17.6vw] font-extrabold leading-[0.8] tracking-[-0.03em] transition-colors duration-500"
+        style={{ color: "var(--c-soft)" }}
+      >
+        NOT ALONE
+      </p>
 
-      <div className="mx-auto max-w-7xl px-6 pb-16 sm:px-8 lg:px-12">
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#f1f3f4] pt-8 sm:flex-row">
-          <Link href="#" aria-label="NOT ALONE home"><Logo size={28} showText={false} /></Link>
-          <p className="text-xs text-[#80868b]">© {new Date().getFullYear()} NOT ALONE. A product concept for connection and care.</p>
-        </div>
-      </div>
+      <p className="mx-auto max-w-7xl px-5 pb-8 pt-4 text-sm text-ink-soft sm:px-8 lg:px-12">
+        © {new Date().getFullYear()} NOT ALONE
+      </p>
     </footer>
   );
 }
